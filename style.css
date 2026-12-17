@@ -1,0 +1,302 @@
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: relative;
+  background-color: #eceef4;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.phone-screen {
+  position: relative;
+  width: 360px;
+  height: 800px;
+  background-color: #f6f6f8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 50px rgba(31, 34, 97, 0.12);
+}
+
+.top-glow {
+  position: absolute;
+  top: -120px;
+  left: -80px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(214, 224, 255, 0.85) 0%, rgba(246, 246, 248, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 50px 20px 0 20px;
+}
+
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+header h1 {
+  color: #1f2261;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #808080;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.converter-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.input-section label {
+  display: block;
+  color: #989898;
+  font-size: 13px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.currency-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flag-wrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flag-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 500;
+  color: #26278d;
+  padding-right: 20px;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-wrapper .chevron {
+  position: absolute;
+  right: 2px;
+  pointer-events: none;
+}
+
+input {
+  width: 132px;
+  height: 44px;
+  background-color: #efefef;
+  border: none;
+  border-radius: 7px;
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #3c3c3c;
+  text-align: right;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+input:focus {
+  box-shadow: inset 0 0 0 1.5px #26278d;
+}
+
+.divider-container {
+  position: relative;
+  height: 44px;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.divider-container .line {
+  width: 100%;
+  height: 1px;
+  background-color: #e7e7ee;
+}
+
+#swap-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #26278d;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.2s;
+}
+
+#swap-btn:hover {
+  background-color: #1d1e70;
+}
+
+#swap-btn.rotated {
+  transform: rotate(180deg);
+}
+
+.rate-block {
+  margin-top: 28px;
+}
+
+.rate-label {
+  display: block;
+  color: #989898;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rate-value {
+  color: #000000;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.keypad {
+  position: relative;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 2;
+  background-color: #d1d5db;
+  padding: 6px 6px 10px 6px;
+  transform: translateY(100%);
+  transition: transform 0.25s ease-out;
+}
+
+.keypad.active {
+  transform: translateY(0);
+}
+
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.keypad-grid button {
+  height: 46px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.keypad-grid button:active {
+  background-color: #e5e7eb;
+}
+
+.keypad-grid button.key-transparent {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.keypad-grid .num {
+  font-size: 22px;
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.1;
+}
+
+.keypad-grid .sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: #555555;
+  letter-spacing: 1px;
+}
+
+.sym-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.sym-key .star {
+  transform: translateY(3px);
+}
+
+.home-indicator {
+  width: 110px;
+  height: 4px;
+  background-color: #111111;
+  border-radius: 2px;
+  margin: 14px auto 2px auto;
+}
+.keypad {
+  position: relative;
+  z-index: 2;
+  background-color: #d1d5db;
+  padding: 6px 6px 10px 6px;
+  transform: translateY(100%);
+  transition: transform 0.25s ease-out;
+}
+
+.keypad.active {
+  transform: translateY(0);
+}
